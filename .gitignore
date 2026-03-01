@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets (never commit)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# Build outputs
+dist/
+build/
+client/dist/
+server/dist/
+*.tsbuildinfo
+
+# Database
+*.db
+*.db-journal
+server/prisma/dev.db
+
+# Logs and runtime
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Optional: keep veritasium_data.json if it contains only test data
+# Uncomment to ignore large downloaded JSON:
+# client/public/veritasium_data.json

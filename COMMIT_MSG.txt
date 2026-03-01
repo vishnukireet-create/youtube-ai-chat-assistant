@@ -1,0 +1,28 @@
+YouTube AI Chat Assistant: full implementation
+
+Chat Personalization (Phase 1)
+- Create Account form with required First Name and Last Name fields
+- Backend and database schema (Prisma/SQLite) persist firstName and lastName on user creation
+- After login, user's first and last name are included in active chat context for the AI
+- System initialization: AI addresses the user by first name in the very first message of a new session
+
+YouTube Data Infrastructure (Phase 2)
+- New navigation tab: "YouTube Channel Download"
+- UI: YouTube channel URL input (e.g. https://www.youtube.com/@veritasium), max videos (default 10, max 100), "Download Channel Data" button
+- Backend downloads metadata: title, description, transcript (when available), duration, release date (publishedAt), view_count, like_count, comment_count, video URL
+- Functional visual progress bar during download
+- Data downloadable as JSON; option to save to public folder (e.g. veritasium_data.json for testing)
+
+Chat Logic & Tool Definitions (Phase 3)
+- Main chat input supports drag-and-drop of JSON files; dropped file loads into conversation context and is stored locally for tool use
+- public/prompt_chat.txt defines the AI as a "YouTube analyze assistant" and states that the AI receives YouTube JSON and has specific tools to analyze it and generate content
+
+Chat Tool Implementation (Phase 4)
+- generateImage: image generation from text prompt and optional anchor image (drag-and-drop); result in chat bubble with click-to-enlarge lightbox and download button
+- plot_metric_vs_time: React component plotting numeric fields (views, likes, comments, etc.) vs time; expandable view and download button
+- play_video: clickable card (title + thumbnail); selection by title, ordinal ("first video"), or "most viewed"; opens YouTube URL in new tab
+- compute_stats_json: mean, median, standard deviation, min, max for numeric fields in channel JSON; triggered for statistics/averages/distributions
+
+Infrastructure
+- .gitignore: node_modules, .env, dist/build, DB files
+- Server secrets via .env (YOUTUBE_API_KEY, JWT_SECRET); server/.env.example provided
